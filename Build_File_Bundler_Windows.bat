@@ -11,7 +11,7 @@ if %ERRORLEVEL% == 0 (
     echo.
     echo Press any key to run...
     pause >nul
-    demo.exe
+    %NAME%.exe
 ) else (
     echo Build FAILED
     pause
