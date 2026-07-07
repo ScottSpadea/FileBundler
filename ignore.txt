@@ -1,0 +1,10 @@
+ignore.txt
+license.md
+readme.md
+Build_Linux.sh
+Build_Win.bat
+Build_File_Bundler_Linux.sh
+Build_File_Bundler_Windows.bat
+File_Bundler.c
+File_Bundler.exe
+File_List.txt

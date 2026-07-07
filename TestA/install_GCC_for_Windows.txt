@@ -1,0 +1,32 @@
+How to manually install the compiler GCC (MinGW‑w64)
+- grab the latest GCC from:
+- https://winlibs.com/
+- GCC 16.1.0  should say Zip Archive, download that link:
+- https://github.com/brechtsanders/winlibs_mingw/releases/download/16.1.0posix-14.0.0-ucrt-r3/winlibs-i686-posix-dwarf-gcc-16.1.0-mingw-w64ucrt-14.0.0-r3.zip
+
+- Download a recent **MinGW‑w64** ZIP archive from (https://winlibs.com/) (**UCRT runtime** release).
+- Extract the ZIP to a location like `X:\A\GCC` (you can use any drive or folder).
+- Inside you will find 'mingw64\bin\gcc.exe'
+- Your GCC file path would be 'X:\A\GCC\mingw64\bin\gcc.exe'
+
+Then update any bat files used to build with GCC to point at that path. for example:
+
+//file: Build_File_Bundler_Windows.bat
+
+@echo off
+set "GCC=X:\A\GCC\mingw64\bin\gcc.exe"
+set "NAME=File_Bundler"
+
+echo Compiling...
+%GCC% %NAME%.c -o %NAME%.exe -std=c99 -O2 -Wall -Wno-missing-braces
+
+if %ERRORLEVEL% == 0 (
+    echo Build OK
+    echo.
+    echo Press any key to run...
+    pause >nul
+    %NAME%.exe
+) else (
+    echo Build FAILED
+    pause
+)
